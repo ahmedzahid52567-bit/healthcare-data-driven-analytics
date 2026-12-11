@@ -1,0 +1,62 @@
+// Healthcare Data-Driven Analytics — DAX measures
+// Table name is 'Patient Details' (with a space), so it is quoted in DAX.
+// Create each measure with Modeling > New measure. Replace only the word
+// "Measure" in the formula bar — do not type a second "=" sign.
+
+Total Admissions = COUNTROWS('Patient Details')
+
+Total Patients = DISTINCTCOUNT('Patient Details'[Admission No])
+
+Expiry Count =
+CALCULATE(COUNTROWS('Patient Details'), 'Patient Details'[OUTCOME] = "EXPIRY")
+
+Expiry Rate % = DIVIDE([Expiry Count], [Total Admissions]) * 100
+
+Discharge Rate % =
+DIVIDE(
+    CALCULATE(COUNTROWS('Patient Details'), 'Patient Details'[OUTCOME] = "DISCHARGE"),
+    [Total Admissions]
+) * 100
+
+DAMA Rate % =
+DIVIDE(
+    CALCULATE(COUNTROWS('Patient Details'), 'Patient Details'[OUTCOME] = "DAMA"),
+    [Total Admissions]
+) * 100
+
+Avg ICU Stay = AVERAGE('Patient Details'[duration of intensive unit stay])
+
+Avg Age = AVERAGE('Patient Details'[AGE])
+
+Emergency Share % =
+DIVIDE(
+    CALCULATE(COUNTROWS('Patient Details'), 'Patient Details'[TYPE OF ADMISSION-EMERGENCY/OPD] = "E"),
+    [Total Admissions]
+) * 100
+
+// Expiry rate within one condition group.
+// Repeat the pattern for AKI, SHOCK and CARDIOGENIC SHOCK.
+
+Expiry Rate - Heart Failure =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('Patient Details'),
+        'Patient Details'[HEART FAILURE] = 1,
+        'Patient Details'[OUTCOME] = "EXPIRY"
+    ),
+    CALCULATE(COUNTROWS('Patient Details'), 'Patient Details'[HEART FAILURE] = 1)
+) * 100
+
+// Helper columns (Modeling > New column)
+
+Year = YEAR('Patient Details'[D.O.A])
+
+Age Group =
+SWITCH(
+    TRUE(),
+    'Patient Details'[AGE] <= 30, "<=30",
+    'Patient Details'[AGE] <= 45, "31-45",
+    'Patient Details'[AGE] <= 60, "46-60",
+    'Patient Details'[AGE] <= 75, "61-75",
+    "75+"
+)

@@ -1,0 +1,5 @@
+# Raw patient-level data must never be committed
+*.xlsx
+*.xls
+*.csv
+!data/*.csv

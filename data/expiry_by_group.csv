@@ -1,0 +1,9 @@
+group,expiry_rate_pct
+OPD admissions,0.6
+Overall,7.0
+Emergency,9.9
+Age 75+,10.8
+Heart Failure,14.1
+AKI,16.2
+Cardiogenic Shock,47.6
+Shock,71.6
